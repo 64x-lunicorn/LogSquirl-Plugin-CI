@@ -492,7 +492,7 @@ jobs:
       # without them. A re-run reuses the draft for the tag.
       - name: Create draft release # zizmor: ignore[superfluous-actions]
         id: draft
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
           name: "${{ needs.prepare.outputs.name }} ${{ needs.prepare.outputs.tag }}"
@@ -509,7 +509,7 @@ jobs:
           subject-path: assets/*
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       # Keyless, bound to this workflow's identity. Written outside assets/,
       # so it is not (and cannot be) listed in the checksum file.
